@@ -29,6 +29,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'auto_demo_node = mobile_robot_bringup.auto_demo_node:main',
         ],
     },
 )

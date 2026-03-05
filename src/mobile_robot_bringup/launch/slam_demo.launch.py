@@ -12,6 +12,7 @@ from launch_ros.actions import Node
 def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time')
     start_rviz = LaunchConfiguration('rviz')
+    auto_demo = LaunchConfiguration('auto_demo')
     slam_params_file = LaunchConfiguration('slam_params_file')
 
     default_slam_params = os.path.join(
@@ -65,6 +66,14 @@ def generate_launch_description():
         condition=IfCondition(start_rviz),
     )
 
+    auto_demo_node = Node(
+        package='mobile_robot_bringup',
+        executable='auto_demo_node',
+        output='screen',
+        parameters=[{'use_sim_time': use_sim_time}],
+        condition=IfCondition(auto_demo),
+    )
+
     return LaunchDescription([
         DeclareLaunchArgument(
             'use_sim_time',
@@ -77,6 +86,11 @@ def generate_launch_description():
             description='Start rviz2',
         ),
         DeclareLaunchArgument(
+            'auto_demo',
+            default_value='false',
+            description='Start cmd_vel auto demo node',
+        ),
+        DeclareLaunchArgument(
             'slam_params_file',
             default_value=default_slam_params,
             description='Parameter file for slam_toolbox',
@@ -84,5 +98,6 @@ def generate_launch_description():
         mobile_robot_launch,
         lidar_scan_frame_tf,
         slam_launch,
+        auto_demo_node,
         rviz_node,
     ])
