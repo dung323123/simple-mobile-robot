@@ -23,6 +23,6 @@ Thumbs.db
 .venv/
 venv/
 
-# ROS bag / large runtime data (nếu có)
+# ROS bag / large runtime data
 *.db3
 *.mcap
